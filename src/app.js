@@ -1,6 +1,5 @@
 /*
     Annuaire cartographique France services v2.1
-    Hassen Chougar / ANCT service cartographie
     dependances : Leaflet v1.0.7, vue v2.6.12, vue-router v4.0.5, bootstrap v4.6.0, papaparse v5.3.1
 
 */
@@ -10,7 +9,7 @@
 const url = new URL(window.location.href);
 const urlSearchParams = url.searchParams;
 const qtype = urlSearchParams.get("qtype");
-const dataUrl = "data/liste-fs-20261119.csv";
+const dataUrl = "data/liste-fs-20261216.csv";
 // Fond de carte : Géoplateforme IGN (Plan IGN v2)
 const TILE_URL = 'https://data.geopf.fr/wmts?REQUEST=GetTile&SERVICE=WMTS&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}';
 const TILE_ATTRIBUTION = '<a href="https://cartotheque.anct.gouv.fr/cartes" target="_blank">ANCT</a> | Fond cartographique &copy; <a href="https://www.ign.fr/" target="_blank">IGN</a>';
@@ -47,7 +46,7 @@ async function getData(path) {
                 
                     if (e.type === "antenne") {
                         e.type = "antenne";
-                    } else if (e.type === "principal") {
+                    } else if (e.type === "principale") {
                         if (["fixe", "fixe_antenne(s)", "multisites"].includes(e.format.toLowerCase())) {
                             e.type = "siege";
                         } else if (["bus_équivalent", "itinérante"].includes(e.format.toLowerCase())) {
